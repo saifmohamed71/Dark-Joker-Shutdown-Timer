@@ -1,4 +1,4 @@
-﻿# Shutdown Timer - Dark Joker Pro
+# Shutdown Timer - Dark Joker Pro
 # Keep joker-banner.png beside this script. The timer state survives closing/reopening the app.
 
 Add-Type -AssemblyName System.Windows.Forms
@@ -43,9 +43,9 @@ function Clear-State {
 function Format-Remaining([TimeSpan]$span) {
     if ($span.TotalSeconds -lt 0) { $span = [TimeSpan]::Zero }
     if ($span.TotalDays -ge 1) {
-        return ("{0}d {1:00}:{2:00}:{3:00}" -f [int]$span.TotalDays,$span.Hours,$span.Minutes,$span.Seconds)
+        return ("{0}d {1:00}:{2:00}:{3:00}" -f $span.Days,$span.Hours,$span.Minutes,$span.Seconds)
     }
-    return ("{0:00}:{1:00}:{2:00}" -f [int]$span.TotalHours,$span.Minutes,$span.Seconds)
+    return ("{0:00}:{1:00}:{2:00}" -f $span.Hours,$span.Minutes,$span.Seconds)
 }
 
 $form = New-Object Windows.Forms.Form
