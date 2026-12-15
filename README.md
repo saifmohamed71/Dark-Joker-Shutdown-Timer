@@ -64,27 +64,45 @@ Save your work before scheduling a shutdown.
 
 **Challenge:**
 
-One of the main challenges was maintaining the countdown state when the application was closed and reopened. Normally, application variables are stored in memory, which means their values are lost once the application terminates.
+Maintaining the countdown state when the application is closed and reopened. Application variables are stored in memory, meaning their values are lost when the application terminates.
 
 **Solution:**
 
-To solve this problem, I implemented a state persistence mechanism using JSON.
+Implemented a state persistence mechanism using JSON to save the timer state and relevant information into a `shutdown-state.json` file.
 
-The application saves the timer state and relevant information to a `shutdown-state.json` file. When the application starts again, it reads the saved data and restores the previous timer session.
+When the application starts again, it reads the saved data and restores the previous timer session.
 
-### 2. Accurate Countdown Restoration
+### 2. Countdown Display Calculation Bug
 
 **Challenge:**
 
-Simply saving the remaining seconds would not be sufficient, because the application might remain closed for several minutes or hours.
+During testing, I discovered a discrepancy between the actual shutdown time and the countdown displayed in the GUI.
+
+For example, selecting one hour correctly scheduled a 60-minute shutdown, but the interface displayed almost two hours.
+
+**Root Cause:**
+
+The issue was caused by converting `TimeSpan.TotalHours` directly to an integer using `[int]`.
+
+PowerShell rounds the resulting value instead of simply truncating the decimal portion, causing the displayed hours to become incorrect.
 
 **Solution:**
 
-Instead of relying only on the previously saved countdown value, the application uses the stored shutdown target time to calculate the actual remaining time after reopening.
+Replaced the `TotalHours` integer conversion with the `TimeSpan.Hours` component property.
 
-This ensures that the countdown remains accurate even while the application is not running.
+This ensures that hours, minutes, and seconds are displayed correctly without unintended rounding.
 
-### 3. User Interface State Management
+### 3. Accurate Countdown Restoration
+
+**Challenge:**
+
+Saving only the remaining seconds would not account for the time elapsed while the application was closed.
+
+**Solution:**
+
+Used the stored shutdown deadline to recalculate the actual remaining time when the application restarts, ensuring accurate countdown restoration.
+
+### 4. User Interface State Management
 
 **Challenge:**
 
@@ -99,9 +117,10 @@ Implemented UI state management to control the availability of timer settings an
 **Key Concepts Applied:**
 - State Persistence
 - JSON Serialization & Deserialization
+- TimeSpan Calculations
+- Numeric Type Conversion and Rounding
 - Time-Based State Restoration
 - Windows Forms UI State Management
-- PowerShell Scripting
 
 ## 👨‍💻 Author
 
